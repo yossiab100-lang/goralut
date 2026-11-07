@@ -39,10 +39,10 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   chk(r1.rem>=1&&r1.rem<=7&&!!r1.ans,'ישוב הבעל: שארית 1-7 ותשובה');
   chk(w.eval('amMod(14,7)')===7&&w.eval('amMod(15,7)')===1,'השלכת ז׳: 14→ז, 15→א');
   // חשבון הנשואין: זוגיות
-  const n1=JSON.parse(w.eval('JSON.stringify(amNisuinCalc("בד","א","א","א",false))'));
+  const n1=JSON.parse(w.eval('JSON.stringify(amNisuinCalc("א","א","בד","א",false))'));
   chk(n1.hz==='זוג'&&n1.wz==='נפרד'&&/הוא ימשול בה/.test(n1.verdict),'לאיש זוג ולאשה נפרד ← הוא ימשול בה');
-  const n2=JSON.parse(w.eval('JSON.stringify(amNisuinCalc("א","א","בד","א",false))'));
-  chk(/היא תמשול בו/.test(n2.verdict),'לאשה זוג ולאיש נפרד ← היא תמשול בו');
+  const n2=JSON.parse(w.eval('JSON.stringify(amNisuinCalc("בד","א","א","א",false))'));
+  chk(n2.hz==='נפרד'&&n2.wz==='זוג'&&/היא תמשול בו/.test(n2.verdict),'לאשה זוג ולאיש נפרד ← היא תמשול בו');
   const n3=JSON.parse(w.eval('JSON.stringify(amNisuinCalc("א","א","ג","א",false))'));
   chk(/בינוני/.test(n3.verdict),'לשניהם נפרד ← בינוני');
   // שתי הקריאות מוצגות בלי הכרעה

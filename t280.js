@@ -9,8 +9,8 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   const chk=(ok,m)=>{console.log((ok?'  OK ':'  !! ')+m);if(!ok)f++;};
 
   const bl=(d.getElementById('app-build-line')||{}).textContent||'';
-  chk(/v24/.test(bl)&&/שכבה 28\d/.test(bl)&&/נבנה/.test(bl),'שורת הגרסה בכותרת: '+bl);
-  chk(/שכבה 28\d/.test(d.title),'הגרסה גם בכותרת החלון');
+  chk(/v24/.test(bl)&&/שכבה \d{3}/.test(bl)&&/נבנה/.test(bl),'שורת הגרסה בכותרת: '+bl);
+  chk(/שכבה \d{3}/.test(d.title),'הגרסה גם בכותרת החלון');
   chk(w.eval('APP_BUILD_INFO.layer')>=280,'APP_BUILD_INFO קיים');
   // שמירת טאב
   w.eval('goTab("heter")');

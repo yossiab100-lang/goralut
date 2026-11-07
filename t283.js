@@ -23,7 +23,7 @@ const w=dom.window; w.alert=()=>{};
   chk(typeof h[0].moment==='string','רגע ההטלה נשמר');
 
   // הצמדת תשובת AI
-  w.fetch=function(url,opts){ return Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({content:[{text:'פרשנות לדוגמה ארוכה דיה לבדיקת ההצמדה'}],stop_reason:'end_turn'})}); };
+  w.fetch=function(url,opts){ return Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({content:[{type:'text',text:'פרשנות לדוגמה ארוכה דיה לבדיקת ההצמדה'}],stop_reason:'end_turn'})}); };
   try{ w.eval('askAIInterpretation()'); }catch(e){}
   await new Promise(r=>setTimeout(r,2600));
   h=JSON.parse(w.eval('localStorage.getItem("goralot_hist")||"[]"'));
@@ -50,7 +50,7 @@ const w=dom.window; w.alert=()=>{};
   w.eval('exportHistory283()');
   chk(clicked,'הייצוא יוצר קובץ להורדה');
   w.HTMLAnchorElement.prototype.click=_hc;
-  const before=h.length;
+  const before=JSON.parse(w.eval('localStorage.getItem("goralot_hist")||"[]"')).length; // מדידה טרייה - reloadMap שומר רשומה בינתיים
   const payload={kind:'goralot-history',hist:[{ts:123456,date:'1.1.2020',q:'שאלה ישנה מגיבוי',topic:'general',all:h[0].all,judge:'דרך',score:1},h[0]],prefs:{}};
   w.eval('(function(p){ var cur=JSON.parse(localStorage.getItem("goralot_hist")||"[]"); '
     +'var seen={}; cur.forEach(function(m){seen[(m.ts||m.date)+"|"+(m.q||"")]=1;}); var added=0; '

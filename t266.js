@@ -39,7 +39,7 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   const Z=JSON.parse(w.eval('JSON.stringify(zinatiAudit())'));
   chk(Z.ok,'לוח זינאתי: '+Z.verdict);
   chk(w.eval('ZINATI_FIGS["0100"].nm')==='בר הלחי','0100 = בר הלחי (עד עצמאי)');
-  chk(w.eval('ZINATI_FIGS["1111"].nm')==='קהילה'&&w.eval('ZINATI_FIGS["0110"].nm')==='חיבור','קהילה=1111, חיבור=0110');
+  chk(w.eval('ZINATI_FIGS["1111"].nm')==='קהילה'&&w.eval('ZINATI_FIGS["1001"].nm')==='חיבור'&&w.eval('ZINATI_FIGS["0110"].nm')==='הסהר','קהילה=1111, חיבור=1001, הסהר=0110 (הכרעת הסהר/חיבור)');
   // חיבור הנקודות: אי-זוגי=נקודה, זוגי=קו
   ['zin-r0','zin-r1','zin-r2','zin-r3'].forEach((id,i)=>{d.getElementById(id).value=[7,6,7,7][i];});
   w.eval('runZinati()');

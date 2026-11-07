@@ -8,7 +8,7 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   let f=0; const d=w.document;
   const chk=(ok,m)=>{console.log((ok?'  OK ':'  !! ')+m);if(!ok)f++;};
 
-  chk(w.eval('APP_BUILD_INFO.layer')===291,'APP_BUILD_INFO.layer = 291');
+  chk(w.eval('APP_BUILD_INFO.layer')>=291,'APP_BUILD_INFO.layer >= 291');
 
   // 1. בלי rIC (jsdom) הגיבוי setTimeout מילא הכל - וה-reg עודכן ל-true
   const F1=w.eval('window.TAB_FILL')||{}, F2=w.eval('window.TAB_FILL2')||{};

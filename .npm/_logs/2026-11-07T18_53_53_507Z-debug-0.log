@@ -1,0 +1,19 @@
+0 verbose cli /opt/node22/bin/node /opt/node22/bin/npm
+1 info using npm@10.9.9
+2 info using node@v22.23.4
+3 silly config load:file:/opt/node22/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/claude/.npmrc
+5 silly config load:file:/root/.npmrc
+6 silly config load:file:/opt/node22/etc/npmrc
+7 verbose title npm ls jsdom
+8 verbose argv "ls" "jsdom"
+9 verbose logfile logs-max:10 dir:/home/claude/.npm/_logs/2026-11-07T18_53_53_507Z-
+10 verbose logfile /home/claude/.npm/_logs/2026-11-07T18_53_53_507Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+13 verbose cwd /home/claude
+14 verbose os Linux 6.18.44-fc-v310
+15 verbose node v22.23.4
+16 verbose npm  v10.9.9
+17 verbose exit 1
+18 verbose code 1
