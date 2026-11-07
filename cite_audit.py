@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""cite_audit.py - צנרת 'ציטוט מול סריקה' על כל המערכת (דוח בלבד, לא משנה דרגות).
+מבוסס על אב-הטיפוס של סוקר אמינות הנתונים (סבב 3); נוסף: נתיב אור הגנוז (OCR חדש,
+591 עמ' ממוספרים) וילקוט הגורלות. סף: 0.72 מאומת / 0.50 חשוד (ממתין לאישור שאלה 26).
+פלט: סיכום למסך + פירוט מלא ל-cite_audit_report.txt."""
+import re, difflib, unicodedata, sys
+from collections import Counter, defaultdict
+
+HTML = '/home/claude/goralot_v24.html'
+ROUTES = [
+    (r'נתיב אור הגנוז|אור הגנוז', '/home/claude/srcs/netiv_or_haganuz.txt', True,  'אור הגנוז'),
+    (r'יש.?.?א ברכה',            '/home/claude/srcs/yisha_berakha_full.txt', True, 'יש"א ברכה'),
+    (r'(קונטרס )?יורדי הים|כחול הים', '/home/claude/srcs/kuntres_yardei_full.txt', True, 'יורדי הים'),
+    (r'ילקוט הגורלות',           '/home/claude/srcs/goralot_main.txt', False, 'ילקוט'),
+    (r'פולק|טבלאות ומפות',       '/home/claude/srcs/polak_tables.txt', False, 'פולק'),
+    (r'בר מאיר|אסטרולוגי',       '/home/claude/srcs/astro_goral.txt', False, 'בר מאיר'),
+    (r'עשיריות|צמח|ווארשא',      '/home/claude/srcs/asiriyot.txt', False, 'עשיריות'),
+]
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r'<[^>]+>', ' ', s)
+    s = re.sub(r'[‏‎׳״"\'`”“„.,:;!?()\[\]{}<>/\\|–—=-]', ' ', s)
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s.translate(str.maketrans('ךםןףץ', 'כמנפצ'))
+
+def load(path, marked):
+    txt = open(path, encoding='utf-8').read()
+    if marked:
+        parts = re.split(r'===== עמ׳ (\d+) =====', txt)
+        return {int(parts[i]): norm(parts[i+1]) for i in range(1, len(parts), 2)}
+    return {None: norm(txt)}
+
+CORPUS, TOKS = {}, {}
+for pat, path, marked, nm in ROUTES:
+    if path not in CORPUS:
+        CORPUS[path] = load(path, marked)
+        TOKS[path] = {k: set(v.split()) for k, v in CORPUS[path].items()}
+
+def window_sim(q, text):
+    L = len(q); best = 0.0
+    step = max(8, L // 5)
+    for i in range(0, max(1, len(text) - L // 2), step):
+        r = difflib.SequenceMatcher(None, q, text[i:i + int(L*1.35)]).ratio()
+        if r > best:
+            best = r
+            for j in range(max(0, i-step), i+step, 3):
+                r2 = difflib.SequenceMatcher(None, q, text[j:j + int(L*1.25)]).ratio()
+                if r2 > best: best = r2
+    return best
+
+def tok_cont(q, toks):
+    qt = [t for t in q.split() if len(t) >= 3]
+    return sum(1 for t in qt if t in toks) / len(qt) if qt else 0
+
+html = open(HTML, encoding='utf-8').read()
+cands = []
+for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
+    q = m.group(1)
+    plain = re.sub(r'<[^>]+>', '', q)
+    heb = sum(1 for c in plain if '֐' <= c <= '׿') / max(1, len(plain.replace(' ', '')))
+    if heb < 0.65: continue
+    ctx = html[max(0, m.start()-170):m.end()+170]
+    pm = re.search(r"עמ[׳'] ?(\d{1,3})", ctx)
+    for pat, path, marked, nm in ROUTES:
+        if re.search(pat, ctx):
+            pg = int(pm.group(1)) if pm and marked else None
+            cands.append((nm, path, marked, pg, q))
+            break
+
+seen, uniq = set(), []
+for row in cands:
+    h = norm(row[4])[:50]
+    if h in seen: continue
+    seen.add(h); uniq.append(row)
+
+rep = open('/home/claude/cite_audit_report.txt', 'w', encoding='utf-8')
+rep.write('דוח צנרת ציטוט-מול-סריקה · %d מועמדים, %d ייחודיים · סף 0.72/0.50\n\n' % (len(cands), len(uniq)))
+stat = defaultdict(Counter)
+fails = []
+for k, (nm, path, marked, pg, q) in enumerate(uniq):
+    pages, toks = CORPUS[path], TOKS[path]
+    qn = norm(q)
+    best = (0.0, 0.0, None)
+    if marked and pg is not None and any(p in pages for p in [pg+d for d in (0,-1,1,-2,2,3,-3)]):
+        for p in [pg+d for d in (0,-1,1,-2,2,3,-3) if pg+d in pages]:
+            r = window_sim(qn, pages[p]); c = tok_cont(qn, toks[p])
+            if r + c > best[0] + best[1]: best = (r, c, p)
+    else:
+        key = None if None in pages else None
+        whole = pages.get(None) or ' '.join(pages.values())
+        wt = toks.get(None) or set(whole.split())
+        c = tok_cont(qn, wt)
+        r = window_sim(qn, whole) if c >= 0.45 else 0.0
+        best = (r, c, 'קובץ' if not marked else 'בלי-עמוד')
+    r, c, fp = best
+    score = max(r, c)
+    v = 'מאומת' if score >= 0.72 else ('חשוד' if score >= 0.50 else 'נכשל')
+    stat[nm][v] += 1
+    line = '[%s] %s עמ׳ %s -> %s seq=%.2f tok=%.2f | %s' % (v, nm, pg, fp, r, c, re.sub('<[^>]+>','',q)[:70])
+    rep.write(line + '\n')
+    if v != 'מאומת': fails.append(line)
+    if (k+1) % 50 == 0: print('...%d/%d' % (k+1, len(uniq)), flush=True)
+
+rep.write('\n===== לא-מאומתים =====\n' + '\n'.join(fails))
+rep.close()
+print('\nסיכום לפי ספר:')
+tot = Counter()
+for nm in stat:
+    tot.update(stat[nm])
+    n = sum(stat[nm].values())
+    print('  %-12s n=%-4d מאומת=%-4d חשוד=%-4d נכשל=%-4d (%d%% מאומת)' %
+          (nm, n, stat[nm]['מאומת'], stat[nm]['חשוד'], stat[nm]['נכשל'], 100*stat[nm]['מאומת']//max(1,n)))
+n = sum(tot.values())
+print('  %-12s n=%-4d מאומת=%-4d חשוד=%-4d נכשל=%-4d (%d%% מאומת)' %
+      ('סה"כ', n, tot['מאומת'], tot['חשוד'], tot['נכשל'], 100*tot['מאומת']//max(1,n)))
+print('הדוח המלא: /home/claude/cite_audit_report.txt')
