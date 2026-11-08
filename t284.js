@@ -10,7 +10,7 @@ const w=dom.window; w.alert=()=>{};
   const src=fs.readFileSync('/home/claude/goralot_v24.html','utf8');
 
   // CSS
-  chk(/\.src\{font-size:10\.5px;color:#6b6056/.test(src),'ניגודיות הערות המקור תוקנה');
+  chk(/\.src\{font-size:0\.65625rem;color:#6b6056/.test(src),"ניגודיות הערות המקור תוקנה (הגודל ב-rem משכבה 310)");
   chk(/\.g4\{ grid-template-columns:repeat\(3,1fr\) !important/.test(src),'נושאים 3 עמודות במובייל');
   chk(/min-height:44px/.test(src),'גודל מגע 44px');
   chk(/\.nav-tabs, \.nav-groups\{ flex-wrap:nowrap; overflow-x:auto/.test(src),'פס הטאבים נגלל במובייל');
