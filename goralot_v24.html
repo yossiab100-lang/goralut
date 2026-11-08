@@ -3041,7 +3041,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:306, built:'7.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:307, built:'8.11.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -17492,7 +17492,46 @@ function gemMapsAudit285(){
   }catch(e){ return {ok:false, bad:[String(e&&e.message)], verdict:'שגיאה: '+(e&&e.message)}; }
 }
 // ═══ שכבה 285: רשם האודיטים המרכזי - חוזה אחיד {ok, verdict} ═══
+// ═══ שכבה 307: גלאי שחיקת הציטוטים + מדד כיסוי (פרופ' 6, סבב 3) ═══
+function quoteCorpus307(){
+  var rows=[];
+  var add=function(ds,arr,qf){ (arr||[]).forEach(function(x){ qf(x).forEach(function(q){ if(q) rows.push(ds+'|'+(x.pg||x.n||'')+'|'+q); }); }); };
+  try{ add('MISHPAT_COND',MISHPAT_COND,function(x){return [x.q];}); }catch(e){}
+  try{ add('MISHPAT_COND3',MISHPAT_COND3,function(x){return [x.q,x.qb];}); }catch(e){}
+  try{ add('KADURI_COND',KADURI_COND,function(x){return [x.q,x.q2];}); }catch(e){}
+  try{ add('KADURI_COND2',KADURI_COND2,function(x){return [x.q];}); }catch(e){}
+  try{ add('DINIM35',DINIM35,function(x){return [x.txt];}); }catch(e){}
+  return rows;
+}
+function quoteCoverage307(){
+  var cov={};
+  try{
+    [['ספר המשפט',MISHPAT_COND],['ספר המשפט',MISHPAT_COND3],['הרב כדורי',KADURI_COND],['הרב כדורי',KADURI_COND2],['לוח הדינים',DINIM35]]
+    .forEach(function(p){ p[1].forEach(function(x){ if(x.pg){ cov[p[0]]=cov[p[0]]||{}; cov[p[0]][x.pg]=1; } }); });
+  }catch(e){}
+  var out={}; Object.keys(cov).forEach(function(k){ out[k]=Object.keys(cov[k]).length; });
+  return out;
+}
+// הערכים הוקפאו 8.11.2026 מהגרסה המאומתת (אחרי אימות הציטוטים מול הסריקות).
+// שינוי מכוון בציטוט מאומת מחייב עדכון מכוון כאן - זו בדיוק הנקודה.
+var QUOTE_FROZEN307={n:379, hash:'-1495053883|26043', cov:{'ספר המשפט':14,'הרב כדורי':18,'לוח הדינים':8}};
+function quoteErosionAudit307(){
+  try{
+    var rows=quoteCorpus307();
+    var str=rows.join('\n');
+    var h=0; for(var i=0;i<str.length;i++){ h=((h<<5)-h+str.charCodeAt(i))|0; }
+    var hash=h+'|'+str.length;
+    var cov=quoteCoverage307();
+    var covOk=Object.keys(QUOTE_FROZEN307.cov).every(function(k){ return cov[k]===QUOTE_FROZEN307.cov[k]; });
+    var ok=rows.length===QUOTE_FROZEN307.n && hash===QUOTE_FROZEN307.hash && covOk;
+    var covTxt=Object.keys(cov).map(function(k){ return k+': '+cov[k]+' עמ׳'; }).join(' · ');
+    return {ok:ok, verdict: ok
+      ? ('✓ '+rows.length+' יחידות ציטוט שלמות (hash קפוא); כיסוי: '+covTxt)
+      : ('✗ הקורפוס השתנה: '+rows.length+'/'+QUOTE_FROZEN307.n+' יחידות, hash '+hash+' מול '+QUOTE_FROZEN307.hash+' - ציטוט מאומת נערך בלי עדכון מכוון')};
+  }catch(e){ return {ok:false, verdict:String(e&&e.message)}; }
+}
 var ALL_AUDITS285=[
+  ['גלאי שחיקת הציטוטים (307)','quoteErosionAudit307'],
   ['דוגמת ג׳עפר (שלמות הלוח)','jafarAudit'],
   ['ל״ב נתיבות','lbNetAudit'],
   ['לוח ראב״ע','ibnEzraAudit'],
@@ -39705,7 +39744,7 @@ function mishpatCondHtml(all){
       var mine=qh&&(Number(x.house)===Number(qh));
       return '<div style="background:'+(mine?'#eef6ee':'#f7f7f2')+';border-right:3px solid '+(mine?'#2a6a2a':'#8a7a4a')+';padding:5px 8px;border-radius:4px;margin-bottom:4px;font-size:11px">'
         +'<b>'+esc(x.topic)+'</b> <span style="color:#666;font-size:10px">[עמ׳ '+x.pg+']</span>'+(mine?' <span style="color:#2a6a2a;font-size:10px">· בית השאלה</span>':'')
-        +'<br><i>"'+esc(x.q)+'"</i><br><b>הפסק:</b> '+esc(x.v)
+        +'<br><i data-src="נתיב אור הגנוז" data-page="'+x.pg+'">"'+esc(x.q)+'"</i><br><b>הפסק:</b> '+esc(x.v)
         +(x.notes.length?('<div style="font-size:9.5px;color:#8a4a00">⚠️ '+esc(x.notes.join(' · '))+'</div>'):'')+'</div>';
     };
     return head+(_mine.length?_mine.map(_card).join(''):'<div style="font-size:10.5px;color:#666;margin-bottom:4px">אין סעיף מותנה שהתקיים בבית השאלה'+(qh?(' (בית '+CELL_HEB_H[qh]+')'):'')+'.</div>')
@@ -39923,7 +39962,7 @@ function kaduriCondHtml(all){
       var mr=(typeof mshqResolve==='function')?mshqResolve((document.getElementById('qtext')||{}).value||''):null; if(mr&&mr.all) mr.all.forEach(function(h){ if(qhs.indexOf(Number(h))<0) qhs.push(Number(h)); }); }catch(e){}
     var hn=function(kh){ return (typeof HEB_HOUSE_NUM!=='undefined')?HEB_HOUSE_NUM[kh]:null; };
     var card=function(x,mine){ return '<div style="background:'+(mine?'#eef6ee':'#f6f3f8')+';border-right:3px solid '+(mine?'#2a6a2a':'#6a4a8a')+';padding:5px 8px;border-radius:4px;margin-bottom:4px;font-size:11px">'
-      +'<b>'+esc(x.topic)+'</b> <span style="color:#666;font-size:10px">[בית '+esc(x.kh)+', עמ׳ '+x.pg+']</span>'+(mine?' <span style="color:#2a6a2a;font-size:10px">· בית השאלה</span>':'')+'<br><i>"'+esc(x.q)+'"</i><br><b>הפסק:</b> '+esc(x.v)
+      +'<b>'+esc(x.topic)+'</b> <span style="color:#666;font-size:10px">[בית '+esc(x.kh)+', עמ׳ '+x.pg+']</span>'+(mine?' <span style="color:#2a6a2a;font-size:10px">· בית השאלה</span>':'')+'<br><i data-src="נתיב אור הגנוז" data-page="'+x.pg+'">"'+esc(x.q)+'"</i><br><b>הפסק:</b> '+esc(x.v)
       +(x.notes.length?('<div style="font-size:9.5px;color:#8a4a00">⚠️ '+esc(x.notes.join(' · '))+'</div>'):'')+'</div>'; };
     var mine=R.filter(function(x){ return qhs.indexOf(hn(x.kh))>=0; }), other=R.filter(function(x){ return qhs.indexOf(hn(x.kh))<0; });
     return head+(mine.length?mine.map(function(x){return card(x,true);}).join(''):'<div style="font-size:10.5px;color:#666;margin-bottom:4px">אין סעיף כדורי שהתקיים בבתי השאלה (כדורי מבאר בתים ז׳ ח׳ ט׳ בלבד).</div>')
