@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 
 HTML = '/home/claude/goralot_v24.html'
 ROUTES = [
-    (r'נתיב אור הגנוז|אור הגנוז', '/home/claude/srcs/netiv_or_haganuz.txt', True,  'אור הגנוז'),
+    (r'נתיב אור הגנוז|אור הגנוז', '/home/claude/srcs/netiv_or_haganuz_v2.txt', True,  'אור הגנוז'),
     (r'יש.?.?א ברכה',            '/home/claude/srcs/yisha_berakha_full.txt', True, 'יש"א ברכה'),
     (r'(קונטרס )?יורדי הים|כחול הים', '/home/claude/srcs/kuntres_yardei_full.txt', True, 'יורדי הים'),
     (r'ילקוט הגורלות',           '/home/claude/srcs/goralot_main.txt', False, 'ילקוט'),
@@ -33,6 +33,10 @@ def load(path, marked):
     return {None: norm(txt)}
 
 CORPUS, TOKS = {}, {}
+import os
+_SKIP=[nm for _,p,_,nm in ROUTES if not os.path.exists(p)]
+ROUTES=[r for r in ROUTES if os.path.exists(r[1])]
+if _SKIP: print('אין דפוס נקי בחומר (לא נבדקים): ' + ', '.join(sorted(set(_SKIP))))
 for pat, path, marked, nm in ROUTES:
     if path not in CORPUS:
         CORPUS[path] = load(path, marked)
@@ -95,6 +99,23 @@ for k, (nm, path, marked, pg, q) in enumerate(uniq):
         r = window_sim(qn, whole) if c >= 0.45 else 0.0
         best = (r, c, 'קובץ' if not marked else 'בלי-עמוד')
     r, c, fp = best
+    # יורדי הים: שלושת קובצי ה-OCR של הקונטרס נבדקים, והטוב מנצח
+    if nm == 'יורדי הים' and max(r, c) < 0.72:
+        for alt in ('/home/claude/srcs/yardei_imut_full.txt', '/home/claude/srcs/yardei_hakdamot_full.txt'):
+            if alt not in CORPUS:
+                if not os.path.exists(alt): continue
+                CORPUS[alt] = load(alt, True)
+                TOKS[alt] = {kk: set(vv.split()) for kk, vv in CORPUS[alt].items()}
+            ap, at = CORPUS[alt], TOKS[alt]
+            if pg is not None and any(p in ap for p in [pg+d for d in (0,-1,1,-2,2,3,-3)]):
+                for p in [pg+d for d in (0,-1,1,-2,2,3,-3) if pg+d in ap]:
+                    r2 = window_sim(qn, ap[p]); c2 = tok_cont(qn, at[p])
+                    if max(r2, c2) > max(r, c): r, c, fp = r2, c2, ('%s:%s' % (alt.split('/')[-1].split('_')[1], p))
+            else:
+                whole2 = ' '.join(ap.values()); wt2 = set(whole2.split())
+                c2 = tok_cont(qn, wt2)
+                r2 = window_sim(qn, whole2) if c2 >= 0.45 else 0.0
+                if max(r2, c2) > max(r, c): r, c, fp = r2, c2, alt.split('/')[-1]
     score = max(r, c)
     v = 'מאומת' if score >= 0.72 else ('חשוד' if score >= 0.50 else 'נכשל')
     stat[nm][v] += 1
