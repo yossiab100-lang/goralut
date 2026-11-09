@@ -42,10 +42,19 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   chk(w.eval('lastAll')===null,'בלי הטלה');
 
   // 5. ביצוע הטלה: ממלא ומטיל מיד
-  w.eval('cmdPrefixRun309(cmdPrefix309("!האם לצאת לדרך"))');
-  await new Promise(r=>setTimeout(r,1300));
+  // הטלה אקראית יכולה לנחות על קהילה/ארום/זנב התלי בבית א' - והמערכת עוצרת
+  // כדין הספר [יש"א ברכה עמ' 15-16]. לכן: מריצים שוב כמו משתמש, עד מפה כשרה.
+  let cast=false;
+  for(let t=0;t<12&&!cast;t++){
+    w.eval('cmdPrefixRun309(cmdPrefix309("!האם לצאת לדרך"))');
+    await new Promise(r=>setTimeout(r,250));
+    if(w.eval('lastAll&&lastAll.length')===16){ cast=true; break; }
+    // אם נעצר - חייבת לעמוד הודעת הפסילה של הספר, לא שקט
+    const halt=(d.getElementById('judgeint')||{}).textContent||'';
+    if(!/אין הטעה טובה|אינה מורה|גורל פסול/.test(halt)){ break; }
+  }
   chk(d.getElementById('qtext').value==='האם לצאת לדרך','! מילא את השאלה');
-  chk(w.eval('lastAll&&lastAll.length')===16,'והטיל מפה מלאה');
+  chk(cast,'והטיל מפה מלאה (עצירות ביניים רק בדין קהילה/ארום/זנב התלי)');
 
   // 6. Enter בלוח מכבד קידומת (דרך מאזין המקלדת של הקלט)
   w.eval('cmdPaletteOpen297()');

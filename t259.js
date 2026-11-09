@@ -22,7 +22,9 @@ const w=dom.window; w.alert=()=>{};
     return Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({content:[{text:'אוקי'}],stop_reason:'end_turn'})}); };
   try{ w.eval('askAIInterpretation()'); }catch(e){}
   await new Promise(r=>setTimeout(r,2600));
-  const p1=caps[0]||'';
+  // מאז שכבה 288 כל קריאה שולחת גם בקשת השלמה - משווים ראשיות בלבד (כמו t282)
+  const mains=()=>caps.filter(c=>String(c).indexOf('═══ בקשת השלמה ═══')<0);
+  const p1=mains()[0]||'';
   chk(!!p1,'פרומפט ראשון נשלח');
   const i0=p1.indexOf('═══ חלק 0');
   chk(i0>=0,'חלק 0 מלא קיים בפרומפט הראשון');
@@ -34,7 +36,7 @@ const w=dom.window; w.alert=()=>{};
   // שאלה שנייה: חלק 0 נשלח שוב במלואו (עדכון 282)
   try{ w.eval('askAIInterpretation()'); }catch(e){}
   await new Promise(r=>setTimeout(r,2600));
-  const p2=caps[1]||'';
+  const p2=mains()[1]||'';
   chk(!!p2,'פרומפט שני נשלח');
   chk(/סוף חלק 0/.test(p2),'שאלה שנייה: חלק 0 המלא נשלח שוב (כל קריאה עצמאית)');
   chk(!/חלק 0: הבלוק הקבוע — הפניה/.test(p2),'אין יותר נוסח הפניה לבלוק שלא נשלח');
