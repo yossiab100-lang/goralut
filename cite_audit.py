@@ -100,6 +100,17 @@ for k, (nm, path, marked, pg, q) in enumerate(uniq):
         best = (r, c, 'קובץ' if not marked else 'בלי-עמוד')
     r, c, fp = best
     # יורדי הים: שלושת קובצי ה-OCR של הקונטרס נבדקים, והטוב מנצח
+    if nm == 'אור הגנוז' and max(r, c) < 0.72:
+        alt='/home/claude/srcs/netiv_or_haganuz_doc.txt'
+        import os as _os
+        if _os.path.exists(alt):
+            if alt not in CORPUS:
+                CORPUS[alt] = load(alt, False)
+                TOKS[alt] = {kk: set(vv.split()) for kk, vv in CORPUS[alt].items()}
+            whole2 = ' '.join(CORPUS[alt].values()); wt2 = set(whole2.split())
+            c2 = tok_cont(qn, wt2)
+            r2 = window_sim(qn, whole2) if c2 >= 0.45 else 0.0
+            if max(r2, c2) > max(r, c): r, c, fp = r2, c2, 'אוהג-חילוץ-שני'
     if nm == 'יורדי הים' and max(r, c) < 0.72:
         for alt in ('/home/claude/srcs/yardei_imut_full.txt', '/home/claude/srcs/yardei_hakdamot_full.txt'):
             if alt not in CORPUS:
