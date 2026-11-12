@@ -128,7 +128,25 @@ for k, (nm, path, marked, pg, q) in enumerate(uniq):
                 r2 = window_sim(qn, whole2) if c2 >= 0.45 else 0.0
                 if max(r2, c2) > max(r, c): r, c, fp = r2, c2, alt.split('/')[-1]
     score = max(r, c)
-    v = 'מאומת' if score >= 0.72 else ('חשוד' if score >= 0.50 else 'נכשל')
+    # רובד הצלה עמיד-OCR לסריקות הרועשות (יש"א ברכה / יורדי הים): קיפול זוגות
+    # האותיות שה-OCR מבלבל ודמיון חלון על האלפבית המקופל. הקיפול מנפח דמיון,
+    # ולכן הרף גבוה יותר (0.80) והדרגה נפרדת: 'מאומת-OCR'.
+    ocr_tier = False
+    if score < 0.72 and nm in ('יש"א ברכה', 'יורדי הים'):
+        fold = lambda t: re.sub(r'[וי]', 'ו', re.sub(r'[דר]', 'ר', re.sub(r'[עקצ]', 'ק', re.sub(r'[בכ]', 'כ', re.sub(r'[חה]', 'ח', t)))))
+        qf = fold(qn)
+        best_f = 0.0
+        cand_texts = []
+        if pg is not None and pg in pages:
+            cand_texts = [pages[p] for p in [pg+d for d in (0,-1,1,-2,2)] if p in pages]
+        if not cand_texts:
+            cand_texts = [' '.join(pages.values())]
+        for t in cand_texts:
+            rf = window_sim(qf, fold(t))
+            if rf > best_f: best_f = rf
+        if best_f >= 0.80:
+            score = best_f; ocr_tier = True
+    v = ('מאומת-OCR' if ocr_tier else 'מאומת') if score >= 0.72 else ('חשוד' if score >= 0.50 else 'נכשל')
     stat[nm][v] += 1
     line = '[%s] %s עמ׳ %s -> %s seq=%.2f tok=%.2f | %s' % (v, nm, pg, fp, r, c, re.sub('<[^>]+>','',q)[:70])
     rep.write(line + '\n')
