@@ -133,19 +133,22 @@ for k, (nm, path, marked, pg, q) in enumerate(uniq):
     # ולכן הרף גבוה יותר (0.80) והדרגה נפרדת: 'מאומת-OCR'.
     ocr_tier = False
     if score < 0.72 and nm in ('יש"א ברכה', 'יורדי הים'):
-        fold = lambda t: re.sub(r'[וי]', 'ו', re.sub(r'[דר]', 'ר', re.sub(r'[עקצ]', 'ק', re.sub(r'[בכ]', 'כ', re.sub(r'[חה]', 'ח', t)))))
-        qf = fold(qn)
-        best_f = 0.0
-        cand_texts = []
-        if pg is not None and pg in pages:
-            cand_texts = [pages[p] for p in [pg+d for d in (0,-1,1,-2,2)] if p in pages]
-        if not cand_texts:
-            cand_texts = [' '.join(pages.values())]
-        for t in cand_texts:
-            rf = window_sim(qf, fold(t))
-            if rf > best_f: best_f = rf
-        if best_f >= 0.80:
-            score = best_f; ocr_tier = True
+        # רק כשיש עמוד נטען - חלון מקופל סביבו בלבד (קיפול הקורפוס כולו יקר מדי)
+        if pg is not None and pages and None not in pages:
+            if '_FOLD_CACHE' not in globals():
+                globals()['_FOLD_CACHE'] = {}
+            def fold(t):
+                return re.sub(r'[וי]', 'ו', re.sub(r'[דר]', 'ר', re.sub(r'[עקצ]', 'ק', re.sub(r'[בכ]', 'כ', re.sub(r'[חה]', 'ח', t)))))
+            qf = fold(qn)
+            best_f = 0.0
+            for p in [pg+d for d in (0,-1,1,-2,2)]:
+                if p not in pages: continue
+                ck = (id(pages), p)
+                if ck not in _FOLD_CACHE: _FOLD_CACHE[ck] = fold(pages[p])
+                rf = window_sim(qf, _FOLD_CACHE[ck])
+                if rf > best_f: best_f = rf
+            if best_f >= 0.80:
+                score = best_f; ocr_tier = True
     v = ('מאומת-OCR' if ocr_tier else 'מאומת') if score >= 0.72 else ('חשוד' if score >= 0.50 else 'נכשל')
     stat[nm][v] += 1
     line = '[%s] %s עמ׳ %s -> %s seq=%.2f tok=%.2f | %s' % (v, nm, pg, fp, r, c, re.sub('<[^>]+>','',q)[:70])
