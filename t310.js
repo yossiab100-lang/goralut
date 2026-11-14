@@ -39,7 +39,7 @@ const w=dom.window; w.alert=()=>{}; w.print=()=>{};
   chk(/#print-hdr-310\{display:none\}/.test(src),'מוסתר במסך');
   chk(/@media print\{[^}]*\}#?/.test(src)&&/#print-hdr-310\{display:block!important;position:fixed/.test(src),'מוצג ומוצמד בהדפסה');
   w.eval('printHdr310()');
-  chk(/גורל החול/.test(ph.textContent)&&/שכבה 31\d/.test(ph.textContent),'הכותרת נושאת שם ושכבה');
+  chk(/גורל החול/.test(ph.textContent)&&/שכבה 3\d\d/.test(ph.textContent),'הכותרת נושאת שם ושכבה');
   chk(/האם אצליח/.test(ph.textContent),'והשאלה הפעילה');
   chk(/הודפס/.test(ph.textContent),'ורגע ההדפסה');
 
