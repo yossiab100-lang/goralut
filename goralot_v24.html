@@ -3045,7 +3045,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:324, built:'14.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:325, built:'14.11.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -38912,12 +38912,14 @@ const MEUB129=[
   q:'"תחשוב שם האיש והאשה ושם החדש אשר טבלה בו ותצרפם יחד כולם ותשליך י״ב י״ב '
    +'והנשאר בידך יהיו לפתח עינים"',
   male:[2,4,6,8,10,12], female:[1,3,5,7,9,11],
-  rule:'"אם ב׳ ד׳ ו׳ ח׳ י׳ י״ב - תלד זכר. ואם א׳ ג׳ ה׳ ז׳ ט׳ י״א - תלד נקבה."'},
+  rule:'"אם ב׳ ד׳ ו׳ ח׳ י׳ י״ב - תלד זכר. ואם א׳ ג׳ ה׳ ז׳ ט׳ י״א - תלד נקבה."',
+  witness:'⚡ עד שני עצמאי (שכבה 325): ילקוט הגורלות עמ׳ י״ט, נוסח ג׳ - "ובס׳ כ״י מאשור מצאתי כתוב באופן אחר: תחשוב שם האיש והאשה ושם החודש אשר טבלה בו... ותשליך י״ב י״ב... אם ב-ד-ו-ח-י-י״ב תלד זכר ואם א-ג-ה-ז-ט-י״א תלד נקבה" - אותה נוסחה ואותם שיורים, כ״י אשור מול כ״י דמשק.'},
  {id:'b', mod:9, need:'שמה, שם בעלה, ושם החודש התשיעי שתלד בו',
   q:'"תחשוב שמה ושם בעלה ושם החדש התשיעי (שתלד בו) ותצרפם יחד כולם ותשליך מהם ט׳ ט׳ '
    +'והיה הנשאר בידך תלך אל הבתים ותדע אם תלד זכר או נקבה"',
   male:[1,2,3,7,8], female:[4,5,6,9],
-  rule:'"אם נשאר אב״ג ז״ח - תלד זכר. ואם דהו״ט - תלד נקבה."'}
+  rule:'"אם נשאר אב״ג ז״ח - תלד זכר. ואם דהו״ט - תלד נקבה."',
+  dispute:'⚖ מחלוקת דפוסים (שכבה 325, אומת מתצלום ילקוט עמ׳ י״ט): נוסח א׳ שבילקוט הגורלות - אותם קלטים (שמה, בעלה, החודש שתלד בו) ואותה חלוקה - אבל הפוך: "אם נשאר א-ב-ג-ז-ח תלד נקבה, ואם ד-ה-ו-ט תלד זכר". כ״י דמשק (אור הגנוז עמ׳ 129, המחושב כאן) מול דפוס הילקוט - אין הכרעה, והקורא יראה את שתי ההוראות.'}
 ];
 function meub129Lot(nameA, nameB, monthName, method){
   try{
@@ -38932,7 +38934,7 @@ function meub129Lot(nameA, nameB, monthName, method){
     return {method:M.id, mod:M.mod, gems:{a:ga,b:gb,month:gm}, total:tot, rem:r,
       verdict:male?'תלד זכר':(female?'תלד נקבה':null),
       gap:(!male&&!female)?'⚠️ השארית הזאת אינה נקובה בספר, והמערכת אינה משלימה פסק.':null,
-      rule:M.rule, quote:M.q, need:M.need, src:MEUB129_SRC, pg:129};
+      rule:M.rule, quote:M.q, need:M.need, src:MEUB129_SRC, pg:129, witness:M.witness||null, dispute:M.dispute||null};
   }catch(e){ return null; }
 }
 
@@ -39119,6 +39121,8 @@ function lp3RunMeub129(){
   R.push('פסק הגורל', r.verdict);
   R.push('כלל הספר', r.rule);
   R.push('לשון הספר', r.quote);
+  if(r.witness) R.push('עד שני', r.witness);
+  if(r.dispute) R.push('מחלוקת דפוסים', r.dispute);
   var extra=(r.gap?('<div style="color:#a00;margin-top:3px">'+esc(r.gap)+'</div>'):'')
     +'<div style="color:#8a7a6a;font-size:0.59375rem;margin-top:3px">'+esc(r.src)+'</div>';
   out.innerHTML='<div style="background:#fff;padding:6px 8px;border-radius:4px;border-right:3px solid #7a4a6a">'
