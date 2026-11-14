@@ -67,9 +67,17 @@ for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
     if heb < 0.65: continue
     ctx = html[max(0, m.start()-170):m.end()+170]
     pm = re.search(r"עמ[׳'] ?(\d{1,3})", ctx)
+    # עמודים באותיות (עמ' כט) - גימטריה; נחוץ לילקוט הגורלות שעמודיו באותיות
+    _GEMP={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100}
+    pm_heb = None
+    if not pm:
+        mh = re.search(r"עמ[׳'] ?([א-ת]\"?[א-ת]?)\b", ctx)
+        if mh:
+            v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
+            if 0 < v < 260: pm_heb = v
     for pat, path, marked, nm in ROUTES:
         if re.search(pat, ctx):
-            pg = int(pm.group(1)) if pm and marked else None
+            pg = int(pm.group(1)) if pm and marked else (pm_heb if (marked and nm=='ילקוט') else None)
             cands.append((nm, path, marked, pg, q))
             break
 
