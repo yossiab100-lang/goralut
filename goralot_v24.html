@@ -1398,12 +1398,14 @@ tr:nth-child(even) td{background:#faf8f4}
 <div id="s-lbnet" class="sec">
   <h2>גורל ל״ב נתיבות — ל״ב תשובות הצב״י</h2>
   <div class="card am"><p><b>מה הגורל הזה עושה:</b> "ראה זה חדש העתקתיו מכ״י מערי תורכיה או בוכרה ולא נודע למי... וקראתיו גורל ל״ב נתיבות כי בנוי על ל״ב תשובות" [עמ׳ 217]. כל תשובה קרויה על שם מזל (א׳-ל״ב) וקשורה לדמות מן המקרא וההיסטוריה (נמרוד, נח, שם, עבר, אברהם... עד יהושע בן נון) ולמזל גלגלי, ורבות מהן נושאות שם שער (שער הרחמים, שער הפחד, שער הצרה...). <span style="font-size:0.6875rem;color:#888">📖 מקור: ספר הסודות - סגולות החכמה (אלמגור, תשע״ד) עמ׳ 217-232.</span></p>
-  <p style="font-size:0.6875rem;color:#555"><b>אופן השאילה [עמ׳ 217]:</b> "תחילה יאמר התפילה הניכתבת לע״ל, ובמקום לאמר מה גורלו של פב״פ יאמר את השאלה הנשאלת ע״י השואל, ואחר כל זאת יעצום עיניו, בידו השמאלית יניח אצבע ימינו על הלוח לפניך, ותמיד יחשוב בשאלה - ויראה באיזה אות נפלה אצבעו, ויבקש תשובתו באותה אות." (הלוח שבעמ׳ 218 נושא את ל״ב האותיות; במערכת: בחירת אות או הגרלה.)</p></div>
+  <p style="font-size:0.6875rem;color:#555"><b>אופן השאילה [עמ׳ 217]:</b> "תחילה יאמר התפילה הניכתבת לע״ל, ובמקום לאמר מה גורלו של פב״פ יאמר את השאלה הנשאלת ע״י השואל, ואחר כל זאת יעצום עיניו, בידו השמאלית יניח אצבע ימינו על הלוח לפניך, ותמיד יחשוב בשאלה - ויראה באיזה אות נפלה אצבעו, ויבקש תשובתו באותה אות." (הלוח שבעמ׳ 218 נושא את ל״ב האותיות.)</p></div>
+  <div class="card" style="background:#fdf8ef;border:1px solid #d8c8a8"><p style="font-size:0.6875rem;color:#5a4a2a"><b>הלוח:</b> הנח אצבע על אות - או עצום עיניים והנח כדרך הספר. ⚙ סידור התאים שלהלן הוא א׳-ל״ב כסדרן, קביעת מערכת: הלוח המודפס שבעמ׳ 218 הוא גרפיקה שלא נקראה בסריקה וסידור תאיו טרם אומת - מבוקש צילום קריא.</p>
+  <div id="lb-board" style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;direction:rtl;margin:6px 0"></div></div>
   <label>האות שנפלה עליה האצבע (א-לב), או הגרלה</label>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">
     <select id="lb-sel" style="min-width:90px"></select>
     <button onclick="runLbNet()" style="padding:6px 12px;background:#5c3a1e;color:#fff;border:none;border-radius:5px;font-weight:700;cursor:pointer">פתור</button>
-    <button onclick="lbNetRandom()" style="padding:6px 12px;background:#8a7a5a;color:#fff;border:none;border-radius:5px;font-size:0.6875rem;cursor:pointer">🎲 הפלת אצבע אקראית</button>
+    <button onclick="lbNetRandom()" style="padding:6px 12px;background:#8a7a5a;color:#fff;border:none;border-radius:5px;font-size:0.6875rem;cursor:pointer">👁 עצימת עיניים והנחת אצבע</button>
   </div>
   <div id="lbnet-out"></div>
 </div>
@@ -3043,7 +3045,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:321, built:'14.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:324, built:'14.11.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -5395,7 +5397,8 @@ function ohgMedNeed(){
     if(!sel||!nd||typeof MED_LOTS==='undefined') return;
     var L=MED_LOTS[sel.value]; if(!L) return;
     nd.innerHTML='<b>מה לחשב:</b> '+L.need
-      +'<br><b>המקור:</b> <span style="color:#6a5a5a">'+L.src+'</span>';
+      +'<br><b>המקור:</b> <span style="color:#6a5a5a">'+L.src+'</span>'
+      +'<br><button type="button" onclick="nlJumpTo(\''+sel.value+'\')" style="margin-top:4px;padding:4px 12px;font-size:0.6875rem;border:1px solid #2a7a2a;border-radius:5px;background:#eaf6ea;color:#1a5a1a;font-weight:700;cursor:pointer">✍ הזן שמות — פתח את הכרטיס המלא של הגורל הזה</button>';
   }catch(e){}
 }
 function runOhgMedLot(){
@@ -5471,7 +5474,8 @@ function ohgSideNeed(){
     if(!sel||!nd||typeof SIDE_LOTS==='undefined') return;
     var L=SIDE_LOTS[sel.value]; if(!L) return;
     nd.innerHTML='<b>מה לחשב:</b> '+L.need+'. <b>והשלכה:</b> '+L.mod+'.'
-      +(L.rule?('<br><b>הכלל:</b> '+L.rule):'');
+      +(L.rule?('<br><b>הכלל:</b> '+L.rule):'')
+      +'<br><button type="button" onclick="nlJumpTo(\''+sel.value+'\')" style="margin-top:4px;padding:4px 12px;font-size:0.6875rem;border:1px solid #2a7a2a;border-radius:5px;background:#eaf6ea;color:#1a5a1a;font-weight:700;cursor:pointer">✍ הזן שמות — פתח את הכרטיס המלא של הגורל הזה</button>';
   }catch(e){}
 }
 function runOhgSideLot(){
@@ -7332,6 +7336,27 @@ function buildReport(all,w1,w2,jf,ff,td,th){
         (_ts.onlyQuestion.length?'עולים מן לשון השאלה בלבד: '+_ts.onlyQuestion.join(', ')+'<br>':'')+
         '<span style="font-size:0.625rem;color:#5a7a9a">הדוח והפרשנות מתייחסים לשני המקורות, ולא לאחד מהם בלבד.</span>'+
         '</td></tr></table></div>'));
+    }
+  }catch(e){}
+
+  // שכבה 323: צורה אחת - שלוש מסורות זו לצד זו, בדוח הראשי.
+  // האם הראשונה (ארבע השורות הראשונות של ההטלה) היא בדיוק הצורה האחת של
+  // מסורות ההטלה המקוצרת של גורל החול - בשורת ראב"ע [אוצרות מלאכים עמ' 113-116]
+  // ונוסח זינאתי [ספר הסודות עמ' 209-213]. מובאות כידע נלווה; אינן נכנסות לשקלול.
+  try{
+    var _b1=all[0], _f1=FIGMAP[_b1]||{n:'?'};
+    var _ie1=(typeof IBNEZRA_FIGS!=='undefined')?IBNEZRA_FIGS[_b1]:null;
+    var _zn1=(typeof ZINATI_FIGS!=='undefined')?ZINATI_FIGS[_b1]:null;
+    var _ietxt=(typeof ibnEzraText==='function')?ibnEzraText(_b1):(_ie1?_ie1.m:'');
+    if(_ie1||_zn1){
+      document.getElementById('reportcontent').insertAdjacentHTML('beforeend',('<div class="rpt-section" style="border:2px solid #7a5a2a;background:#fdfaf3">'+
+        '<div class="rpt-title" style="color:#6a4a1a">צורה אחת — שלוש מסורות זו לצד זו: '+escHtml(_f1.n)+' <span style="font-size:0.625rem;color:#998">('+_b1+', האם הראשונה)</span></div>'+
+        '<div style="font-size:0.65625rem;color:#777;margin-bottom:6px">האם הראשונה — ארבע השורות הראשונות של ההטלה — היא הצורה האחת של מסורות ההטלה המקוצרת של גורל החול. שתי הבשורות מובאות כידע נלווה לצד פירוש המפה המרכזית, ואינן נכנסות לשקלול הפסק.</div>'+
+        '<div style="background:#eef4ff;border-right:4px solid #4a70a4;border-radius:6px;padding:8px 10px;margin:4px 0;font-size:0.71875rem;color:#2a3a5a"><b>המפה המרכזית:</b> '+escHtml(_f1.interp||'')+' <span style="font-size:0.5625rem;color:#889">[יש״א ברכה ונלוויו]</span></div>'+
+        (_ietxt?('<div style="background:#f0f8f0;border-right:4px solid #4a9a4a;border-radius:6px;padding:8px 10px;margin:4px 0;font-size:0.71875rem;color:#2a4a2a"><b>בשורת גורל החול לראב״ע'+(_ie1&&_ie1.nm?(' ('+escHtml(_ie1.nm)+')'):'')+':</b> '+escHtml(_ietxt)+' <span style="font-size:0.5625rem;color:#889">[אוצרות מלאכים עמ׳ 113-116, אומת מילה-במילה]</span></div>'):'')+
+        (_zn1?('<div style="background:#fdf6ec;border-right:4px solid #c08830;border-radius:6px;padding:8px 10px;margin:4px 0;font-size:0.71875rem;color:#5a4a20"><b>נוסח זינאתי'+(_zn1.nm?(' ('+escHtml(_zn1.nm)+')'):'')+':</b> '+escHtml(_zn1.m||'')+' <span style="font-size:0.5625rem;color:#889">[ספר הסודות עמ׳ 209-213]</span></div>'):'')+
+        '<div style="font-size:0.578125rem;color:#998">⚙ שלוש מסורות עצמאיות לאותה צורה; אין ביניהן הכרעה (שכבה 323; הכלי המלא: טאב "צורה אחת - ג׳ מסורות").</div>'+
+        '</div>'));
     }
   }catch(e){}
 
@@ -17838,11 +17863,33 @@ function lbNetHeb(n){
   return 'ל'+ones[n-30];
 }
 function lbNetFill(){
-  var sel=document.getElementById('lb-sel'); if(!sel||sel.options.length) return;
+  var sel=document.getElementById('lb-sel');
+  if(sel&&!sel.options.length){
+    LBNET.forEach(function(x){
+      var o=document.createElement('option'); o.value=x.n;
+      o.textContent='מזל '+lbNetHeb(x.n)+'׳ - '+x.who+' ('+x.mz+')';
+      sel.appendChild(o);
+    });
+  }
+  lbNetBoard();
+}
+// שכבה 322: לוח האצבע - ל"ב תאים (א'-ל"ב). הסידור כסדרן ⚙; לוח הדפוס עמ' 218 גרפי וטרם נקרא.
+function lbNetBoard(){
+  var bd=document.getElementById('lb-board'); if(!bd||bd.childNodes.length) return;
   LBNET.forEach(function(x){
-    var o=document.createElement('option'); o.value=x.n;
-    o.textContent='מזל '+lbNetHeb(x.n)+'׳ - '+x.who+' ('+x.mz+')';
-    sel.appendChild(o);
+    var c=document.createElement('button');
+    c.type='button';
+    c.setAttribute('aria-label','אות '+lbNetHeb(x.n)+' - מזל '+x.who);
+    c.style.cssText='padding:7px 2px;background:#fff;border:1px solid #c8b890;border-radius:5px;font-size:0.8125rem;font-weight:700;color:#3a2a1a;cursor:pointer;min-height:34px';
+    c.textContent=lbNetHeb(x.n)+'׳';
+    c.onclick=function(){
+      var sel=document.getElementById('lb-sel'); if(sel) sel.value=String(x.n);
+      runLbNet();
+      var all=bd.querySelectorAll('button');
+      for(var i=0;i<all.length;i++) all[i].style.background='#fff';
+      c.style.background='#f3e2bb';
+    };
+    bd.appendChild(c);
   });
 }
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(lbNetFill, 400); });
@@ -30657,7 +30704,34 @@ function nameLotCardHtml(cfg){
     +(cfg.witness?('<div style="font-size:0.625rem;color:#1a5a1a;background:#e8f5e9;border-radius:5px;padding:5px;margin-top:5px">'+cfg.witness+'</div>'):'')
     +'</div>';
 }
+// שכבה 324: קפיצה מן הקיצור אל הכרטיס המלא של הגורל שנבחר
+var NL_CARD_OF={'גורל החולים':'nl-cholim','גורל הנפלים':'nl-nefalim','גורל הנשים שבניהם מתים קטנים':'nl-banim',
+ 'מזל החולה לחזקיהו':'nl-chizki','גורל לחולה לשלמה המלך':'nl-shlomo','גורל הילדים':'nl-yeladim',
+ 'גורל החולה לאריסטו':'nl-aristo','ימים בחודש שנפל בהם למשכב':'nl-ymim',
+ 'גורל האהבה':'nl-ahava','גורל המסע':'nl-masa','גורל הדרך':'nl-derech','גורל החיים':'nl-chaim',
+ 'גורל המשא ומתן':'nl-masauman','גורל הנלחמים':'nl-nelcham'};
+function nlJumpTo(lot){
+  var id=NL_CARD_OF[lot]; if(!id) return;
+  var el=document.getElementById(id); if(!el) return;
+  try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ el.scrollIntoView(); }
+  var old=el.style.boxShadow;
+  el.style.boxShadow='0 0 0 3px #d8a030';
+  setTimeout(function(){ el.style.boxShadow=old; },1600);
+  var f=el.querySelector('input'); if(f) try{ f.focus(); }catch(e){}
+}
 // ── כרטיסים מיוחדים: נלחמים, עזרא, זיווג א/ב, מעוברת א/ב ──
+function runNlYmim(){
+  var out=document.getElementById('nl-ymim-out'); if(!out) return;
+  var n=parseInt((document.getElementById('nl-ymim-f0')||{}).value,10);
+  if(!(n>=1&&n<=30)){ out.innerHTML='<span style="color:#888">הזן יום בחודש, מ-1 עד 30</span>'; return; }
+  var r=medLotCompute('ימים בחודש שנפל בהם למשכב', n);
+  if(!r){ out.innerHTML='<span style="color:#a00">לא התקבלה קריאה</span>'; return; }
+  out.innerHTML='<div style="padding:7px 9px;background:#fff;border-right:3px solid #8a5a2b;border-radius:4px;font-size:0.71875rem;line-height:1.9">'
+    +'יום <b>'+r.remainder+'</b> בחודש. <b>תשובת הגורל, כלשון הספר:</b> '+r.answer+'</div>'
+    +'<div style="font-size:0.625rem;color:#a00;line-height:1.7">'+r.notice+'</div>'
+    +'<div style="font-size:0.59375rem;color:#777;margin-top:4px">המקור: '+r.src+'</div>';
+  try{ var _s=document.getElementById('ohgMedSum'); if(_s) _s.value=n; }catch(e){}
+}
 function runNlNelchamim(){
   var out=document.getElementById('nl-nelcham-out'); if(!out) return;
   var a=String((document.getElementById('nl-nelcham-f0')||{}).value||'').trim();
@@ -30794,8 +30868,17 @@ function buildNameLotCards(tries){
     if((!med||!side||!zv)|| (!splitDone && tries<10)){ setTimeout(function(){ buildNameLotCards(tries+1); },250); if(!med||!side||!zv) return; if(!splitDone) return; }
     // כרטיסי שמות מלאים — לפני פאנל הקיצור
     var medWrap=document.createElement('div'); medWrap.id='med-fullcards';
-    medWrap.innerHTML='<div style="font-size:0.6875rem;color:#2a5a2a;font-weight:700;margin:4px 0 8px">הכרטיסים המלאים — מזינים שמות, והמערכת מחשבת צעד-צעד:</div>'
-      +NAME_LOT_CARDS.filter(function(c){return c.group==='med';}).map(nameLotCardHtml).join('');
+    var _medNav='<div style="display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 8px">'+Object.keys(NL_CARD_OF).filter(function(k){return (MED_LOTS||{})[k];}).map(function(k){return '<button type="button" onclick="nlJumpTo(\''+k+'\')" style="padding:3px 8px;font-size:0.59375rem;border:1px solid #c8b890;border-radius:10px;background:#fff;color:#5c3a1e;cursor:pointer">'+k+'</button>';}).join('')+'</div>';
+    medWrap.innerHTML='<div style="font-size:0.6875rem;color:#2a5a2a;font-weight:700;margin:4px 0 4px">הכרטיסים המלאים — מזינים שמות, והמערכת מחשבת צעד-צעד:</div>'+_medNav
+      +NAME_LOT_CARDS.filter(function(c){return c.group==='med';}).map(nameLotCardHtml).join('')
+      // שכבה 324: ימים בחודש שנפל בהם למשכב [עמ' 141] — קריאה ישירה לפי היום, אין חשבון שמות
+      +'<div class="card" id="nl-ymim" style="background:#fbf8f2;border:2px solid #8a6a3a;margin-bottom:10px">'
+      +'<h3 style="font-size:0.78125rem;color:#5c3a1e;margin-bottom:4px">ימים בחודש שנפל בהם למשכב <span style="font-size:0.625rem;font-weight:400;color:#2a5a2a">(עמ׳ 141)</span></h3>'
+      +'<div style="font-size:0.65625rem;color:#4a4a3a;line-height:1.8;margin-bottom:6px"><b>מה מזינים:</b> היום בחודש שבו נפל למשכב, מא׳ עד ל׳. אין כאן חשבון שמות — הקריאה ישירה מן הלוח.</div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px">'
+      +'<label style="font-size:0.625rem;color:#555">היום בחודש (1-30)<br><input id="nl-ymim-f0" type="number" min="1" max="30" placeholder="5" oninput="runNlYmim()" style="width:70px;margin:0;padding:4px;border:1px solid #bbb;border-radius:4px;font-size:0.6875rem"></label>'
+      +'<button onclick="runNlYmim()" style="padding:5px 14px;font-size:0.6875rem;border:1px solid #8a6a3a;border-radius:5px;background:#f0e6d0;cursor:pointer;color:#5c3a1e;font-weight:700">קרא</button></div>'
+      +'<div id="nl-ymim-out" style="font-size:0.6875rem;line-height:1.8"></div></div>';
     med.parentNode.insertBefore(medWrap, med);
     var sideWrap=document.createElement('div'); sideWrap.id='side-fullcards';
     sideWrap.innerHTML='<div style="font-size:0.6875rem;color:#2a5a2a;font-weight:700;margin:4px 0 8px">הכרטיסים המלאים — מזינים שמות, והמערכת מחשבת צעד-צעד:</div>'
