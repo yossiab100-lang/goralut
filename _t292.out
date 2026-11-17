@@ -1,0 +1,24 @@
+  OK APP_BUILD_INFO.layer >= 292
+  OK אזהרת השעה: role=alert
+  OK בדיקת הדיין: role=alert
+  OK תוצאת ה-AI: aria-live
+  OK תווית הנושאים: aria-live
+  OK הטוסט: role=status
+  OK qtext עם שם
+  OK qname עם שם
+  OK label for=m0 קיים
+  OK label for=m1 קיים
+  OK label for=m2 קיים
+  OK label for=m3 קיים
+  OK label for=forWhom קיים
+  OK label for=cast-forWhom קיים
+  OK לכל כפתורי הנושאים aria-pressed התחלתי
+  OK בחירת נושא מעדכנת aria-pressed=true
+  OK ביטול מעדכן aria-pressed=false
+  OK כפתור בנה-מפה ממקד את הפסק
+  OK תיבת הפסק קיימת ו-tabindex=-1
+  OK תיבת הפסק ניתנת למיקוד (focus קיים)
+  OK כותרות הדוח הן role=heading (51)
+  OK קפיצה מציבה tabindex=-1 לפוקוס קורא המסך
+  OK קפיצה מדגישה את הסעיף (outline)
+כל בדיקות שכבה 292 עברו

@@ -1,0 +1,13 @@
+  OK APP_BUILD_INFO.layer >= 297
+  OK goralFinderHits297("עשיריות"): 3 תוצאות
+  OK נרמול כתיב חסר נשמר (עשירות=3)
+  OK goralFinder (טאב החיפוש) עדיין מציג
+  OK Ctrl+K פותח את הלוח
+  OK הלוח הוא dialog נגיש
+  OK הקלדה מציגה תוצאות
+  OK Enter סוגר וקופץ
+  OK הטאב הפעיל הוא ההיתר (s-heter)
+  OK Ctrl+K שוב פותח (גם K גדולה)
+  OK Escape סוגר
+  OK Enter בשדה השאלה בנה מפה
+כל בדיקות שכבה 297 עברו

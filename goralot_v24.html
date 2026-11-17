@@ -3045,7 +3045,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:327, built:'14.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:328, built:'17.11.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -22487,11 +22487,15 @@ function calcCholeh(){
   // ─ השכבה השנייה של הגורל במקור: לפי הכוכב ששולט בשעה הנוכחית
   var hourNote='';
   try{
-    if(typeof CHOLEH_HOUR!=='undefined' && typeof currentHrPlanet!=='undefined'){
-      var _pn=currentHrPlanet;
+    if(typeof CHOLEH_HOUR!=='undefined'){
+      // שכבה 328: "כעת" = השעה החיה (liveHourPlanet), לא הגלובלי שמתעדכן
+      // מלוח ההטלה ומגלילות כרטיסיית השעות (הכלל משכבות 262-263).
+      var _lhC=(typeof liveHourPlanet==='function')?liveHourPlanet():null;
+      var _pn=(_lhC&&_lhC.pl)?_lhC.pl:((typeof currentHrPlanet!=='undefined')?currentHrPlanet:'');
+      var _hnC=(_lhC&&_lhC.hourNum)?(' — שעה '+_lhC.hourNum+(_lhC.isNight?' בלילה':' ביום')):'';
       if(_pn && _pn!=='—' && CHOLEH_HOUR[_pn]){
         hourNote='<div style="margin-top:10px;background:#eef4fb;border:1px solid #9bb6d4;border-radius:6px;padding:8px">'
-          +'<div style="font-size:0.75rem;font-weight:700;color:#24456e;margin-bottom:4px">שכבה שנייה — גורל השעה (כוכב השעה כעת: '+_pn+')</div>'
+          +'<div style="font-size:0.75rem;font-weight:700;color:#24456e;margin-bottom:4px">שכבה שנייה — גורל השעה (כוכב השעה כעת: '+_pn+_hnC+')</div>'
           +'<div style="font-size:0.75rem;line-height:1.85;color:#333">'+CHOLEH_HOUR[_pn]+'</div>'
           +'<div style="font-size:0.5625rem;color:#777;margin-top:4px">מקור: '+CHOLEH_HOUR_SRC+'</div></div>';
       }
