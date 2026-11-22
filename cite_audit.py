@@ -15,6 +15,7 @@ ROUTES = [
     (r'פולק|טבלאות ומפות',       '/home/claude/srcs/polak_all.txt', False, 'פולק'),  # סריקה+תמלול
     (r'בר מאיר|אסטרולוגי',       '/home/claude/srcs/astro_goral.txt', False, 'בר מאיר'),
     (r'עשיריות|צמח|ווארשא',      '/home/claude/srcs/asiriyot.txt', False, 'עשיריות'),
+    (r'דף עזר',                  '/home/claude/srcs/daf_ezer.txt', False, 'דף עזר'),
 ]
 
 def norm(s):
