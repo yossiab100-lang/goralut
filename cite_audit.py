@@ -12,7 +12,7 @@ ROUTES = [
     (r'יש.?.?א ברכה',            '/home/claude/srcs/yisha_berakha_full.txt', True, 'יש"א ברכה'),
     (r'(קונטרס )?יורדי הים|כחול הים', '/home/claude/srcs/kuntres_yardei_full.txt', True, 'יורדי הים'),
     (r'ילקוט הגורלות',           '/home/claude/srcs/yalkut_goralot_ocr.txt', True, 'ילקוט'),
-    (r'פולק|טבלאות ומפות',       '/home/claude/srcs/polak_tables.txt', False, 'פולק'),
+    (r'פולק|טבלאות ומפות',       '/home/claude/srcs/polak_all.txt', False, 'פולק'),  # סריקה+תמלול
     (r'בר מאיר|אסטרולוגי',       '/home/claude/srcs/astro_goral.txt', False, 'בר מאיר'),
     (r'עשיריות|צמח|ווארשא',      '/home/claude/srcs/asiriyot.txt', False, 'עשיריות'),
 ]
