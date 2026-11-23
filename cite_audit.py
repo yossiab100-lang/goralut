@@ -17,6 +17,7 @@ ROUTES = [
     (r'עשיריות|צמח|ווארשא',      '/home/claude/srcs/asiriyot.txt', False, 'עשיריות'),
     (r'דף עזר',                  '/home/claude/srcs/daf_ezer.txt', False, 'דף עזר'),
     (r'אוצרות מלאכים|אוצרות המלאכים|לוחות גורלות', '/home/claude/srcs/otzrot_luchot.txt', False, 'אוצרות מלאכים'),
+    (r'כוכבים ומזלות',           '/home/claude/srcs/kochavim_umazalot.txt', False, 'כוכבים ומזלות'),
 ]
 
 def norm(s):
