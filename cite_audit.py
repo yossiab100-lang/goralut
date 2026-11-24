@@ -70,21 +70,21 @@ for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
     heb = sum(1 for c in plain if '֐' <= c <= '׿') / max(1, len(plain.replace(' ', '')))
     if heb < 0.65: continue
     ctx = html[max(0, m.start()-170):m.end()+170]
-    pm = re.search(r"עמ[׳'] ?(\d{1,3})", ctx)
+    pm_all = [int(x) for x in re.findall(r"עמ[׳'] ?(\d{1,3})", ctx)]
+    pm = pm_all[0] if pm_all else None
     # עמודים באותיות (עמ' כט) - גימטריה; נחוץ לילקוט הגורלות שעמודיו באותיות
     _GEMP={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100}
-    pm_heb = None
-    if not pm:
-        mh = re.search(r"עמ[׳'] ?([א-ת]\"?[א-ת]?)\b", ctx)
-        if mh:
-            v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
-            if 0 < v < 260: pm_heb = v
+    pm_heb = []
+    for mh in re.finditer(r"עמ[׳'] ?([א-ת][\"״׳]?[א-ת]?)", ctx):
+        v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
+        if 0 < v < 260: pm_heb.append(v)
     hits=[(pat,path,marked,nm) for pat,path,marked,nm in ROUTES if re.search(pat,ctx)]
     if hits:
         pat,path,marked,nm=hits[0]
-        pg = int(pm.group(1)) if pm and marked else (pm_heb if (marked and nm=='ילקוט') else None)
+        pgs = (pm_all if marked else []) + (pm_heb if (marked and nm=='ילקוט') else [])
+        seenp=set(); pgs=[p for p in pgs if not (p in seenp or seenp.add(p))][:4]
         alts=[(p2,m2,n2) for _,p2,m2,n2 in hits[1:]]
-        cands.append((nm, path, marked, pg, q, alts))
+        cands.append((nm, path, marked, pgs, q, alts))
 
 seen, uniq = set(), []
 for row in cands:
@@ -96,12 +96,17 @@ rep = open('/home/claude/cite_audit_report.txt', 'w', encoding='utf-8')
 rep.write('דוח צנרת ציטוט-מול-סריקה · %d מועמדים, %d ייחודיים · סף 0.72/0.50\n\n' % (len(cands), len(uniq)))
 stat = defaultdict(Counter)
 fails = []
-for k, (nm, path, marked, pg, q, alts) in enumerate(uniq):
+for k, (nm, path, marked, pgs, q, alts) in enumerate(uniq):
+    pg = pgs[0] if pgs else None
     pages, toks = CORPUS[path], TOKS[path]
     qn = norm(q)
     best = (0.0, 0.0, None)
-    if marked and pg is not None and any(p in pages for p in [pg+d for d in (0,-1,1,-2,2,3,-3)]):
-        for p in [pg+d for d in (0,-1,1,-2,2,3,-3) if pg+d in pages]:
+    cand_pages=[]
+    for pgx in (pgs if marked else []):
+        for p in [pgx+d for d in (0,-1,1,-2,2,3,-3)]:
+            if p in pages and p not in cand_pages: cand_pages.append(p)
+    if marked and cand_pages:
+        for p in cand_pages:
             r = window_sim(qn, pages[p]); c = tok_cont(qn, toks[p])
             if r + c > best[0] + best[1]: best = (r, c, p)
     else:
