@@ -1586,7 +1586,7 @@ tr:nth-child(even) td{background:#faf8f4}
 
   <div class="card" style="background:#f2f7f2;border:1px solid #9ac29a">
     <h3>✓ כ׳ השאלות המותרות שבראש הקונטרס</h3>
-    <p style="font-size:0.65625rem;color:#888">"רשום בזה איזה שאלות שמותר לשאול עליהן בגורל... שמותר לשאול רק בדרך שאילת עצה בעניינים התלויים במעשה האיש ובבחירתו."</p>
+    <p style="font-size:0.65625rem;color:#888">"רשום בזה איזה שאלות שמותר לשאול עליהן בגורל... שמותר לשאול רק בדרך שאילת עצה בענינים התלוים במעשה האיש ובבחירתו."</p>
     <ol id="heter-perm-list" style="font-size:0.71875rem;line-height:1.7;padding-right:18px"></ol>
   </div>
 
@@ -3045,7 +3045,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:333, built:'23.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:334, built:'24.11.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -16862,7 +16862,7 @@ function heterCheck(txt,outId){
   }
   var adv=HETER_ADVICE_KEYS.some(function(k){return t.indexOf(k)>=0;})||/^הא[א-ת]/.test(t);
   o.innerHTML='<div style="background:#f2f7f2;border:1px solid #9ac29a;border-radius:6px;padding:8px;font-size:0.71875rem">'
-    +(adv?'<b>✓ נראית כשאילת עצה</b> - "בעניינים התלויים במעשה האיש ובבחירתו" - מן הסוג המותר לפי ווארשא תרס״ד.':'<b>לא זוהה דפוס מובהק.</b> ודא שהשאלה היא שאילת עצה (מה לעשות) ולא עתידות (מה יקרה מאליו) - ראה כ׳ השאלות שבשער ההיתר.')
+    +(adv?'<b>✓ נראית כשאילת עצה</b> - "בענינים התלוים במעשה האיש ובבחירתו" - מן הסוג המותר לפי ווארשא תרס״ד.':'<b>לא זוהה דפוס מובהק.</b> ודא שהשאלה היא שאילת עצה (מה לעשות) ולא עתידות (מה יקרה מאליו) - ראה כ׳ השאלות שבשער ההיתר.')
     +' <span style="color:#888">זכור: תפילה תחילה, ושואלים פעם אחת בלבד.</span></div>';
 }
 document.addEventListener('DOMContentLoaded', function(){

@@ -12,6 +12,7 @@ ROUTES = [
     (r'יש.?.?א ברכה',            '/home/claude/srcs/yisha_berakha_full.txt', True, 'יש"א ברכה'),
     (r'(קונטרס )?יורדי הים|כחול הים', '/home/claude/srcs/kuntres_yardei_full.txt', True, 'יורדי הים'),
     (r'ילקוט הגורלות',           '/home/claude/srcs/yalkut_goralot_ocr.txt', True, 'ילקוט'),
+    (r'ספר הסודות|סגולות החכמה|אלמגור', '/home/claude/srcs/sefer_hasodot.txt', True, 'ספר הסודות'),
     (r'פולק|טבלאות ומפות',       '/home/claude/srcs/polak_all.txt', False, 'פולק'),  # סריקה+תמלול
     (r'בר מאיר|אסטרולוגי',       '/home/claude/srcs/astro_goral.txt', False, 'בר מאיר'),
     (r'עשיריות|צמח|ווארשא',      '/home/claude/srcs/asiriyot.txt', False, 'עשיריות'),
@@ -78,11 +79,12 @@ for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
         if mh:
             v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
             if 0 < v < 260: pm_heb = v
-    for pat, path, marked, nm in ROUTES:
-        if re.search(pat, ctx):
-            pg = int(pm.group(1)) if pm and marked else (pm_heb if (marked and nm=='ילקוט') else None)
-            cands.append((nm, path, marked, pg, q))
-            break
+    hits=[(pat,path,marked,nm) for pat,path,marked,nm in ROUTES if re.search(pat,ctx)]
+    if hits:
+        pat,path,marked,nm=hits[0]
+        pg = int(pm.group(1)) if pm and marked else (pm_heb if (marked and nm=='ילקוט') else None)
+        alts=[(p2,m2,n2) for _,p2,m2,n2 in hits[1:]]
+        cands.append((nm, path, marked, pg, q, alts))
 
 seen, uniq = set(), []
 for row in cands:
@@ -94,7 +96,7 @@ rep = open('/home/claude/cite_audit_report.txt', 'w', encoding='utf-8')
 rep.write('דוח צנרת ציטוט-מול-סריקה · %d מועמדים, %d ייחודיים · סף 0.72/0.50\n\n' % (len(cands), len(uniq)))
 stat = defaultdict(Counter)
 fails = []
-for k, (nm, path, marked, pg, q) in enumerate(uniq):
+for k, (nm, path, marked, pg, q, alts) in enumerate(uniq):
     pages, toks = CORPUS[path], TOKS[path]
     qn = norm(q)
     best = (0.0, 0.0, None)
@@ -138,6 +140,20 @@ for k, (nm, path, marked, pg, q) in enumerate(uniq):
                 c2 = tok_cont(qn, wt2)
                 r2 = window_sim(qn, whole2) if c2 >= 0.45 else 0.0
                 if max(r2, c2) > max(r, c): r, c, fp = r2, c2, alt.split('/')[-1]
+    # נתיבים חלופיים: ההקשר מזכיר יותר מעד אחד - בודקים את כולם, הטוב מנצח
+    if max(r, c) < 0.72 and alts:
+        for apath, amarked, anm in alts:
+            ap, at = CORPUS[apath], TOKS[apath]
+            if amarked and pg is not None and any(p in ap for p in [pg+d for d in (0,-1,1,-2,2,3,-3)]):
+                for p in [pg+d for d in (0,-1,1,-2,2,3,-3) if pg+d in ap]:
+                    r2 = window_sim(qn, ap[p]); c2 = tok_cont(qn, at[p])
+                    if max(r2, c2) > max(r, c): r, c, fp, nm2 = r2, c2, '%s:%s' % (anm, p), anm
+            else:
+                whole2 = ap.get(None) or ' '.join(ap.values())
+                wt2 = at.get(None) or set(whole2.split())
+                c2 = tok_cont(qn, wt2)
+                r2 = window_sim(qn, whole2) if c2 >= 0.45 else 0.0
+                if max(r2, c2) > max(r, c): r, c, fp = r2, c2, anm
     score = max(r, c)
     # רובד הצלה עמיד-OCR לסריקות הרועשות (יש"א ברכה / יורדי הים): קיפול זוגות
     # האותיות שה-OCR מבלבל ודמיון חלון על האלפבית המקופל. הקיפול מנפח דמיון,
