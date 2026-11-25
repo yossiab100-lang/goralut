@@ -75,13 +75,14 @@ for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
     # עמודים באותיות (עמ' כט) - גימטריה; נחוץ לילקוט הגורלות שעמודיו באותיות
     _GEMP={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100}
     pm_heb = []
-    for mh in re.finditer(r"עמ[׳'] ?([א-ת][\"״׳]?[א-ת]?)", ctx):
+    for mh in re.finditer(r"(?:עמ[׳']|דף) ?([א-ת][\"״׳]?[א-ת]?)", ctx):
         v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
         if 0 < v < 260: pm_heb.append(v)
     hits=[(pat,path,marked,nm) for pat,path,marked,nm in ROUTES if re.search(pat,ctx)]
     if hits:
         pat,path,marked,nm=hits[0]
-        pgs = (pm_all if marked else []) + (pm_heb if (marked and nm=='ילקוט') else [])
+        pgs = (pm_all if marked else []) + (pm_heb if (marked and nm=='ילקוט') else []) \
+              + ([v+10 for v in pm_heb] if (marked and nm=='יש"א ברכה') else [])
         seenp=set(); pgs=[p for p in pgs if not (p in seenp or seenp.add(p))][:4]
         alts=[(p2,m2,n2) for _,p2,m2,n2 in hits[1:]]
         cands.append((nm, path, marked, pgs, q, alts))
@@ -116,6 +117,13 @@ for k, (nm, path, marked, pgs, q, alts) in enumerate(uniq):
         c = tok_cont(qn, wt)
         r = window_sim(qn, whole) if c >= 0.45 else 0.0
         best = (r, c, 'קובץ' if not marked else 'בלי-עמוד')
+    # חלון העמוד החטיא? נפילה לקובץ המלא (רמז עמוד שגוי לא יגרע מאומת)
+    if marked and cand_pages and max(best[0], best[1]) < 0.72:
+        whole = ' '.join(pages.values())
+        wt = set(whole.split())
+        c2 = tok_cont(qn, wt)
+        r2 = window_sim(qn, whole) if c2 >= 0.45 else 0.0
+        if max(r2, c2) > max(best[0], best[1]): best = (r2, c2, 'קובץ-מלא')
     r, c, fp = best
     # יורדי הים: שלושת קובצי ה-OCR של הקונטרס נבדקים, והטוב מנצח
     if nm == 'אור הגנוז' and max(r, c) < 0.72:
