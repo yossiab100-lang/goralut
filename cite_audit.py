@@ -70,12 +70,12 @@ for m in re.finditer(r'"([֐-׿][^"]{30,300})"', html):
     heb = sum(1 for c in plain if '֐' <= c <= '׿') / max(1, len(plain.replace(' ', '')))
     if heb < 0.65: continue
     ctx = html[max(0, m.start()-170):m.end()+170]
-    pm_all = [int(x) for x in re.findall(r"עמ[׳'] ?(\d{1,3})", ctx)]
+    pm_all = [int(x) for x in re.findall(r"(?:עמ[׳']|דפים|דף) ?(\d{1,3})", ctx)]
     pm = pm_all[0] if pm_all else None
     # עמודים באותיות (עמ' כט) - גימטריה; נחוץ לילקוט הגורלות שעמודיו באותיות
     _GEMP={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100}
     pm_heb = []
-    for mh in re.finditer(r"(?:עמ[׳']|דף) ?([א-ת][\"״׳]?[א-ת]?)", ctx):
+    for mh in re.finditer(r"(?:עמ[׳']|דפים|דף) ?([א-ת][\"״׳]?[א-ת]?)", ctx):
         v = sum(_GEMP.get(c,0) for c in mh.group(1) if c in _GEMP)
         if 0 < v < 260: pm_heb.append(v)
     hits=[(pat,path,marked,nm) for pat,path,marked,nm in ROUTES if re.search(pat,ctx)]
