@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>כניסה - גורל החול</title>
+<style>
+  :root { --bg:#f5f1e8; --card:#fffdf7; --ink:#2a2318; --gold:#8a6d3b; --line:#d9cdb4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--ink);
+         font-family:"Frank Ruhl Libre","David Libre",Georgia,serif; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+          padding:34px 38px; width:min(92vw,360px);
+          box-shadow:0 6px 24px rgba(90,70,30,.12); }
+  h1 { font-size:1.35rem; text-align:center; color:var(--gold); margin-bottom:4px; }
+  .sub { text-align:center; font-size:.8rem; color:#7a6a4a; margin-bottom:22px; }
+  label { display:block; font-size:.8rem; margin:12px 0 4px; color:#5a4a2a; }
+  input { width:100%; padding:9px 11px; font-size:.95rem; border:1px solid var(--line);
+          border-radius:6px; background:#fff; font-family:inherit; }
+  input:focus { outline:none; border-color:var(--gold); }
+  button { width:100%; margin-top:20px; padding:10px; font-size:1rem; font-family:inherit;
+           background:var(--gold); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  button:hover { background:#6f5730; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .err { display:none; margin-top:12px; text-align:center; font-size:.8rem;
+         color:#8a2a2a; background:#f8ecec; border-radius:6px; padding:7px; }
+</style>
+</head>
+<body>
+<form class="card" id="f">
+  <h1>גורל החול</h1>
+  <div class="sub">כניסה למערכת</div>
+  <label for="u">שם משתמש</label>
+  <input id="u" autocomplete="username" required autofocus>
+  <label for="p">סיסמה</label>
+  <input id="p" type="password" autocomplete="current-password" required>
+  <button id="b" type="submit">כניסה</button>
+  <div class="err" id="e">שם המשתמש או הסיסמה שגויים</div>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  var b=document.getElementById('b'), e=document.getElementById('e');
+  b.disabled=true; e.style.display='none';
+  try{
+    var r=await fetch('/api/login',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({user:document.getElementById('u').value.trim(),
+                           pass:document.getElementById('p').value})});
+    if(r.ok){ location.href='/'; return; }
+    e.textContent = r.status===500 ? 'המערכת אינה מוגדרת: חסרים משתני סביבה בוורסל'
+                                   : 'שם המשתמש או הסיסמה שגויים';
+    e.style.display='block';
+  }catch(x){ e.textContent='שגיאת רשת, נסה שוב'; e.style.display='block'; }
+  b.disabled=false;
+});
+</script>
+</body>
+</html>

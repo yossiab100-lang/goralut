@@ -1,4 +1,7 @@
 *
 !public
 !public/**
+!api
+!api/**
+!middleware.js
 !vercel.json
