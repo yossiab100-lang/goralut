@@ -3,3 +3,4 @@ _smoke.log
 _runall.log
 .npm/
 goralut_full_*.bundle
+.claude/
