@@ -131,6 +131,9 @@ tr:nth-child(even) td{background:#faf8f4}
 }
 /* שכבה 293: ב-1920px הכותרת נמתחה לשורות של ~1800px; הרקע נשאר מלא, הטקסט נעצר */
 .hdr h1, .hdr p{ max-width:920px; margin-left:auto; margin-right:auto; }
+/* שכבה 335: p גלובלי (color:#444) גבר על צבע הכותרת הכהה - הטיפים נבלעו ברקע
+   (נראה במובייל, שם ה-hdr גבוה יותר; אובחן בצילומי Playwright 6.12) */
+.hdr p{ color:#f5e6c8; }
 </style>
 <style>@media print{ details.rpt-iyun{border:none;padding:0} details.rpt-iyun>summary{display:none} }</style>
 </head>
@@ -3045,7 +3048,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:334, built:'24.11.2026'};
+var APP_BUILD_INFO={v:'v24', layer:335, built:'6.12.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
