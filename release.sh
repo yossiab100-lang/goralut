@@ -24,7 +24,7 @@ node tprod.js || { echo "tprod נכשל"; exit 1; }
 node tprod_map.js || { echo "tprod_map נכשל"; exit 1; }
 
 echo "— קומיט, תג ודחיפה —"
-git add -A ':!.claude' || exit 1
+git add -A || exit 1  # .claude מוחרג דרך .gitignore (5.12)
 git commit -q -m "$MSG
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
