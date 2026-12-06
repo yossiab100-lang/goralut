@@ -3048,7 +3048,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:335, built:'6.12.2026'};
+var APP_BUILD_INFO={v:'v24', layer:336, built:'6.12.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -43711,7 +43711,9 @@ function printHdr310(){
   try{
     var el=document.getElementById('print-hdr-310'); if(!el) return;
     var q=''; try{ q=(document.getElementById('qtext')||{}).value||''; }catch(e){}
-    var mom=''; try{ var c=(typeof castMoment==='function')?castMoment():null; if(c) mom=c.toLocaleString('he-IL'); }catch(e){}
+    var mom=''; try{ var c=(typeof castMoment==='function')?castMoment():null;
+      // שכבה 336: castMoment מחזיר {d,src} - התאריך ב-c.d (קודם הודפס [object Object])
+      if(c&&c.d&&c.d.toLocaleString) mom=c.d.toLocaleString('he-IL')+(c.src?(' ['+c.src+']'):''); }catch(e){}
     el.textContent='גורל החול - '+APP_BUILD_INFO.v+' שכבה '+APP_BUILD_INFO.layer
       +(q?(' · "'+q.slice(0,80)+'"'):'')+(mom?(' · '+mom):'')+' · הודפס '+new Date().toLocaleString('he-IL');
   }catch(e){}
