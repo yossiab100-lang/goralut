@@ -3048,7 +3048,7 @@ function showGrpTabs(i){
   tb.innerHTML=GROUPS[i].tabs.map(([id,l])=>`<button class="tb" id="tab-${id}" onclick="showTab('${id}')">${l}</button>`).join('');
 }
 // ═══ שכבה 280 (1.11.2026): גרסה גלויה + שמירת הטאב האחרון ═══
-var APP_BUILD_INFO={v:'v24', layer:336, built:'6.12.2026'};
+var APP_BUILD_INFO={v:'v24', layer:337, built:'6.12.2026'};
 // שכבה 296: כיוון פסיקת המערכת (1 טובה / 0 אמצע / -1 רעה / null אין ציון) -
 // בספים הקנוניים 58/42. היה משוכפל בשני בלוקי "פסק הספר מול המערכת" (מוטציה M8).
 function masterDir296(masterScore){
@@ -17070,6 +17070,17 @@ function buildContentIndex287(){
     add('עשיריות ספר הסודות','achaiC','לוח '+l+' שורה '+(i+1),t,'ספר הסודות עמ׳ 157',false); }); }); }catch(e){}
   try{ HETER_PERMITTED.forEach(function(t,i){ add('שער ההיתר - שאלות מותרות','heter',(i+1)+'',t,'ווארשא תרס״ד, ראש הקונטרס',false); }); }catch(e){}
   try{ (KADURI_COND||[]).forEach(function(r){ add('פסקי כדורי','kaduri',r.topic,(r.q||'')+' '+(r.q2||''),'עמ׳ '+(r.pg||''),false); }); }catch(e){}
+  // שכבה 337: המשפחות שהיו מחוץ לחיפוש (ממצא פרופ' 13: מקור:ילקוט=0; נבדק 6.12)
+  try{ LOTS.forEach(function(t,i){ if(i>0) add('גורל אחיתופל - התשובות','ahith',String(i),t,AHIT_SRC,false); }); }catch(e){}
+  try{ AHIT_RULES.forEach(function(t,i){ add('גורל אחיתופל - כללי השימוש','ahith','כלל '+(i+1),t,AHIT_SRC,false); }); }catch(e){}
+  try{ AKARA_ANSWERS.forEach(function(r,i){ if(r&&r.txt) add('גורל העקרה - תשובות','akara',String(i),r.txt,'נתיב אור הגנוז עמ׳ 148 / ילקוט הגורלות עמ׳ כט',false); }); }catch(e){}
+  try{ add('גורל המעוברת - בן או בת','meuberet','שיטה א',MEUBERET_A.how+' | '+(MEUBERET_A.printed||''),MEUBERET_SRC,false);
+       add('גורל המעוברת - בן או בת','meuberet','שיטה ב',MEUBERET_B.how+' | '+(MEUBERET_B.rule||''),MEUBERET_B.src||MEUBERET_SRC,false); }catch(e){}
+  try{ METHUSELAH.forEach(function(r,i){ if(r&&r.t) add('זיווג מתושלח','metush',(r.pl||String(i)),r.t+' - '+(r.b||''),'טבלאות ומפות (פולק) עמ׳ 4',false); }); }catch(e){}
+  try{ Object.keys(OE_RESULTS).forEach(function(k){ var r=OE_RESULTS[k];
+       add('זיווג זוגי/אי-זוגי','mariage',k,r.t+' - '+(r.b||''),'טבלאות ומפות (פולק) עמ׳ 3',false); }); }catch(e){}
+  try{ Object.keys(SHABAZI_PLANET_RELATIONS).forEach(function(k){
+       add('זיווג שבזי - יחסי הכוכבים','shabazi',k,SHABAZI_PLANET_RELATIONS[k],'',false); }); }catch(e){}
   __CIDX287=ix;
   return ix;
 }
@@ -17088,7 +17099,8 @@ var SRC_CANON301=[
   ['ווארשא תרס"ד',     /ווארשא/],
   ['פולק',             /פולק|טבלאות ומפות/],
   ['בר מאיר',          /בר מאיר|גורל אסטרולוגי/],
-  ['הסיכומים',         /סיכומימ|סיכומי/]
+  ['הסיכומים',         /סיכומימ|סיכומי/],
+  ['גורל אחיתופל (מסמך המקור)', /גורל אחיתופל/]  // שכבה 337: 118 יחידות האינדקס החדשות
 ];
 function srcCanonBook301(txt){
   var t=cidxNrm287(txt);
